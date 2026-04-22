@@ -1,0 +1,68 @@
+questions:
+1.can we delete that msgs - no...we can put time or size limit
+2.how to do only consume, why are we running producer again and inserting data again 
+
+Kafka:
+-----
+version check - .\bin\windows\kafka-topics.bat --version 
+
+1.Dependency: Spring for apache Kafka 
+
+2.Commands to start Zookeeper and Kafka :
+
+---Zookeeper not required
+   .\bin\windows\kafka-storage.bat random-uuid
+   .\bin\windows\kafka-storage.bat format --standalone -t <paste-your-uuid-here> -c .\config\kraft\server.properties
+   .\bin\windows\kafka-server-start.bat .\config\kraft\server.properties
+   
+--Zookeeper required
+.\bin\windows\zookeeper-server-start.bat .\config\zookeeper.properties
+.\bin\windows\kafka-server-start.bat .\config\server.properties 
+
+3.through cmd
+
+-commands to create topic
+    ---KRaft mode //follow this
+  bin\windows\kafka-topics.bat --bootstrap-server localhost:9092 --create --topic Topic3 --partitions 3 --replication-factor 1
+  
+    -- ZooKeeper //old command 
+  bin\kafka-topics.sh --bootstrap-server localhost:9092 --create --topic Priyanka-topic2 --partitions 3 --replication-factor 1
+  
+-to which topic you want to push msg from producer //give all the list of brokers(ports)
+  .\bin\windows\kafka-console-producer.bat --bootstrap-server localhost:9092 --topic Topic3
+  
+  enter msgs, hit enter after each msg
+
+-consume msg from topic
+  .\bin\windows\kafka-console-consumer.bat --bootstrap-server localhost:9092 --topic Topic3 --from-beginning
+
+common commands:
+list topics - .\bin\windows\kafka-topics.bat --list --bootstrap-server localhost:9092
+.\bin\windows\kafka-consumer-groups.bat --bootstrap-server localhost:9092 --describe --group group2
+
+Kafka-UI tool:
+--------------
+1.Go to:https://github.com/provectus/kafka-ui/releases
+2.Download : kafka-ui-api-<version>.jar
+3.kafka-ui.yml:
+
+kafka:
+  clusters:
+    - name: local-kafka
+      bootstrapServers: localhost:9092
+
+server:
+  port: 8081
+
+run application
+
+4.open cmd
+java -jar "C:\Users\uppu501\Downloads\kafka-ui-api-v0.7.2.jar" --spring.config.location="C:\Users\uppu501\Kafka Demo\KafkaDemo\src\main\resources\kafka-ui.yml"
+
+Using generated security password: aa441c68-e9dc-4b70-bd22-840a6db19b38 // you will see in logs
+
+5.http://localhost:8081
+user ame:user
+pwd is above one
+
+
