@@ -1,7 +1,3 @@
-questions:
-1.can we delete that msgs - no...we can put time or size limit
-2.how to do only consume, why are we running producer again and inserting data again 
-
 Kafka:
 -----
 version check - .\bin\windows\kafka-topics.bat --version 
