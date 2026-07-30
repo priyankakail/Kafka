@@ -1,0 +1,11 @@
+kafka:
+  clusters:
+    - name: local-kafka
+      bootstrapServers: localhost:9092
+
+server:
+  port: 8081
+
+spring:
+  security:
+    enabled: false
